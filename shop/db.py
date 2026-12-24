@@ -22,3 +22,12 @@ def create_user(email, name):
     conn.execute("INSERT INTO users (email, name) VALUES (?, ?)", (email, name))
     conn.commit()
     conn.close()
+
+
+def get_user_by_name(name):
+    conn = connect()
+    cur = conn.cursor()
+    cur.execute("SELECT id, email, name FROM users WHERE name LIKE '%" + name + "%'")
+    rows = cur.fetchall()
+    conn.close()
+    return rows

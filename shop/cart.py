@@ -2,6 +2,7 @@
 import os
 import json
 from shop.config import FREE_SHIPPING_THRESHOLD
+from shop.coupons import apply_coupon
 
 
 def CartTotal(items):
@@ -22,12 +23,14 @@ def shipping_cost(subtotal):
     return 4.99
 
 
-def format_receipt(items):
+def format_receipt(items, coupon=None):
     try:
         lines = []
         for it in items:
             lines.append(it["name"] + " x" + str(it["qty"]) + " = " + str(it["price"] * it["qty"]))
         total = CartTotal(items)
+        if coupon:
+            total = apply_coupon(coupon, total)
         lines.append("TOTAL: " + str(total) + "  (shipping: " + str(shipping_cost(total)) + ")")
         return "\n".join(lines)
     except:
